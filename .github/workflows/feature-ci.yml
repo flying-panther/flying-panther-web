@@ -1,0 +1,27 @@
+name: "Feature CI"
+
+on:
+  push:
+    branches-ignore:
+      - main
+
+jobs:
+  ci-build:
+    name: "Build and Test"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node 24.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.x"
+      - name: Install dependencies (npm)
+        run: npm install
+      - name: build
+        run: npm run build
+      - name: test
+        run: npm run test
